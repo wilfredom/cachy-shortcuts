@@ -38,6 +38,13 @@ changes to those four files have to be verified by hand on a real machine
 (`cachy-shortcuts doctor`, then `cachy-shortcuts overlay`). Say so explicitly
 when reporting such a change rather than implying it was run.
 
+## Method
+
+Before any multi-step build, fix, audit or review, load `.claude/skills/fable-playbook/SKILL.md`: what this repo
+adds to a general working method (traps, hand-offs, how to check your own work, the two usage limits). Rules in
+this file win over it. One model for the whole conversation, Opus from plan to merge: `opusplan` and the
+advisor are retired (Will, 2026-12-22).
+
 ## Architecture
 
 ### The canonical `Chord` is what makes everything else work
