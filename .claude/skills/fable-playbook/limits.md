@@ -1,8 +1,8 @@
 # Fable playbook: the two limits
 
-Two limits can take a session away without an error message: the model answering can change, and the account's five-hour
-usage window can run out in the middle of a step. This page is the same in every repo that keeps its readings here, so
-carry a change to one copy over to the others.
+Two limits can take a session away without an error message: the model answering can change, and the account's usage can
+run out in the middle of a step. This page is the same in every repo that keeps its readings here, so carry a change to one
+copy over to the others.
 
 ## The model
 
@@ -21,15 +21,22 @@ In a thread of a claude.ai project the conversation is kept outside the containe
 directory". Take the model from `last_served_model` in `get_session` and the tokens from `context_usage` beside it, and
 read a 0 there as unknown.
 
-## The usage window
+## The usage windows
 
-Every session on Will's account draws on the same five-hour window, and a session that hits the cap stops until somebody
-types "Continue". In a cloud session, call `list_events` on this session (its `session_` id is in the commit trailer) with
-`kinds` `["rate_limit_event"]` and `limit` 100, and take `unifiedWindows.five_hour` from the last row, where `utilization`
-is the share used and `resetsAt` is the reset in epoch seconds.
+Every session on Will's account draws on the same two windows, one of five hours and one of a week, and a session that hits
+either cap stops until somebody types "Continue". In a cloud session, call `list_events` on this session (its `session_` id
+is in the commit trailer) with `kinds` `["rate_limit_event"]` and `limit` 100, and take `unifiedWindows` from the last row,
+where `utilization` is the share used and `resetsAt` is the reset in epoch seconds. Each window has its own 90% line, and
+anything that quotes one names its window.
 
-- **Will's line is 90%.** No step starts when the share used plus the largest step so far would pass it. Once the share
-  passes 50% with steps still to run, book the restart (below) while there is still room to book it.
+- **Five hours:** `five_hour` at 90% means waiting, and no step starts when the share used plus the largest step so far
+  would pass it. Once the share passes 50% with steps still to run, book the restart (below) while there is still room to
+  book it.
+- **A week:** `seven_day` at 90% means asking Will, since its reset can be days away and the restart below does not cover
+  it. Finish and commit the step that is running, then start nothing else and book nothing for later. Ask with the share
+  left, the reset in Vancouver time and what the work would cost, and go on only on Will's word, which covers that piece of
+  work and no other. An unattended run leaves the question in its report and stops there. Will can hold a limit reset that
+  no reading shows, which is the reason to ask.
 - **Tool names:** `list_events`, `get_session`, `send_later` and `update_trigger` are the endings of longer names whose
   prefix changes with the surface, and ToolSearch loads any that is listed without its schema. A laptop session has none
   of them, which leaves it the token count and no usage reading.
@@ -38,8 +45,6 @@ is the share used and `resetsAt` is the reset in epoch seconds.
   heavy steps, and take the reset from the `resetsAt` that `get_session` gives under `rate_limit_info`.
 - **When to read:** at the start, at each commit, and before an agent or a batch goes out. Send the call in the same message
   as another one, since a turn of its own re-reads the whole conversation to fetch one number.
-- **The weekly window:** `unifiedWindows.seven_day` sits in the same row, and its reset can be days away. At 90% there, stop,
-  book nothing, and tell Will what is left and when the week resets.
 
 ## The budget
 

@@ -16,7 +16,8 @@ covers the two limits that can end a session early. When they disagree, `CLAUDE.
    compositor. A refactor or a docstring does neither.
 3. Write down what will be true when the task is done and the command that will show it. A request names a deliverable,
    and the outcome behind it usually carries a requirement or two that the request left out.
-4. Read the model and the usage window before you write a plan, and again at each commit (`limits.md`).
+4. Read the model and both usage windows before you offer or write a plan, and again at each commit
+   (`limits.md`).
 
 ## Where the usual move is wrong
 
