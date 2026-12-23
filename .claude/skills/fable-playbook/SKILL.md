@@ -24,8 +24,9 @@ covers the two limits that can end a session early. When they disagree, `CLAUDE.
 | You're about to | What happens here | Do this |
 |---|---|---|
 | Copy a laptop's real config into `tests/fixtures/` | Anyone can read this repo, and a real config names paths, apps and hosts | Cut the few lines that show the grammar, and invent the rest |
-| Call a fix delivered once it's merged | The laptops run a locally built package, so `main` changes nothing there | Say in the report that the package has to be rebuilt with `makepkg -si`, and on which laptop |
+| Call a fix delivered once it's merged | The laptops run a locally built package, so `main` changes nothing there | Say in the report that the package has to be rebuilt with `makepkg -si`, and on which laptop. The version can't tell you if it was: it has been `0.1.0` throughout |
 | Add a spelling of a key inside a backend | Conflict detection and search both compare the canonical `Chord`, so a spelling they don't know fails without an error | Add it to `normalize.py`, with a test in every dialect that can write it |
+| Prove a write by finding the binding in the file | A later `unbind` in Hyprland, or an earlier bind on the same keys in mango, means it's there and never fires | Assert on what the merged read returns, not on the text of the file |
 
 ## Planning here
 
@@ -49,7 +50,9 @@ covers the two limits that can end a session early. When they disagree, `CLAUDE.
 2. **The run:** `python3 -m pytest -q` passed 480 tests in 2.5 seconds with no install on 2026-12-22. It can't import
    the GTK files, so an overlay change stays unverified until it runs on a laptop.
 3. **Breaking it:** revert the fix and confirm that the check fails, then try what breaks changes here: a config with an
-   include, a binding that is disabled, a comment that holds a brace, and a file with no trailing newline.
+   include, a binding that is disabled, a comment that holds a brace, and a file with no trailing newline. For a change
+   to `render`, an untouched binding must come back byte for byte. For one to `editor.py` or `backup.py`, make the write
+   fail once and see the old file return.
 4. **The neighbours:** a change isn't finished while another file still describes the old behaviour. Here that means
    `README.md`, the docstring of the backend that parses the grammar, and the table of modules in `CLAUDE.md`.
 5. **The report:** say which claims you ran, which you read and which you inferred, and mark as unverified or cut the
