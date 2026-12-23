@@ -23,9 +23,9 @@ someone without a working keyboard shortcut to fix it with.
 - **Prove it on one backend, then carry it to the others.** COSMIC is the one in daily use, so
   start there unless the change is about another compositor. A change to the shared contract is
   done when all four still pass.
-- **Write steps for the executor.** Under `opusplan`, Sonnet runs the plan without the reasoning
-  behind it. Each step names the file, the command and the expected output, and leaves no design
-  choice open.
+- **Write the plan so that a fresh reader can run it.** A compaction, a restart or a subagent has
+  the plan and none of the reasoning behind it. Each step names the file, the command and the
+  expected output, and leaves no design choice open.
 
 ## Where the usual fix is the wrong one
 
@@ -101,7 +101,6 @@ three shared, test it directly, and then ask one diagnostic question.
 
 ## Keeping this file current
 
-Fitted on 2026-12-23 to Opus 5.6 (plans) and Sonnet 5.6 (executes). Audit it again at the next model
-release. General advice such as "double-check your work" is left out on purpose: Opus does it
-unprompted, and a named check is worth more to Sonnet. When a real failure gets through, add the
-check that would have caught it.
+Fitted on 2026-12-23 to Opus 5.6. Audit it again at the next model release. General advice such as
+"double-check your work" is left out on purpose: Opus does it unprompted. When a real failure gets
+through, add the check that would have caught it.
