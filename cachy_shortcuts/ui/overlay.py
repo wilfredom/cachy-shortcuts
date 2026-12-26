@@ -22,7 +22,7 @@ from __future__ import annotations
 from . import _layershell
 from ._layershell import Gdk, Gio, GLib, Gtk, LayerShell
 
-from .. import APP_ID, WINDOW_TITLE, appscan, cheatsheets, detect, editor, theming
+from .. import APP_ID, WINDOW_TITLE, appscan, cheatsheets, context, detect, editor, theming
 from .binding_form import BindingForm
 from .style import stylesheet
 from .viewmodel import Mode, OverlayModel, RowKind
@@ -72,7 +72,8 @@ class OverlayWindow(Gtk.ApplicationWindow):
             self.model.set_shortcuts([])
             return
         try:
-            app_id = self.backend.focused_window()
+            # A panel that has the keyboard says so itself: no compositor names it.
+            app_id = context.announced() or self.backend.focused_window()
         except Exception:  # noqa: BLE001 - focused-window is best-effort
             app_id = None
         self.model.app_context = app_id
