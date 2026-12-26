@@ -189,6 +189,10 @@ currently running.
 
 ### Cheat sheets for apps not bundled
 
+The sheet of `cachy tower` shows while that panel has the keyboard. A panel is no window, so no compositor names it:
+it keeps its app id and its process id in `$XDG_RUNTIME_DIR/cachy-shortcuts/context` for that time. Any other panel can do
+the same, and COSMIC, which names no window at all, shows a sheet only like this.
+
 Add a YAML file to `~/.config/cachy-shortcuts/cheatsheets/<name>.yaml`:
 
 ```yaml
